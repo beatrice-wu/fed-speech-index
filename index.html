@@ -149,8 +149,8 @@ a{color:var(--accent)}
   </div>
   </details>
   <div class="panel" id="bench-panel">
-    <h2>Benchmarks: does the text score agree with headlines and markets?</h2>
-    <p class="sub">Each row compares the speech-text score with an independent check. “Same direction” counts speeches where both are non-zero and point the same way (for stocks, falling counts as hawkish). With fewer than about 100 speeches, correlations below about 0.2 are within noise.</p>
+    <h2>Benchmarks: does the relative score agree with headlines and markets?</h2>
+    <p class="sub">Each row compares the <b>relative score</b> (hawkishness relative to what markets had priced) with an independent check. “Same direction” counts speeches where both are non-zero and point the same way; for stocks, falling counts as hawkish, and the correlation is flipped to match. With fewer than about 100 speeches, correlations below about 0.2 are within noise.</p>
     <div class="tablewrap"><table id="bench"><thead><tr><th>Benchmark</th><th style="text-align:right">Speeches</th><th style="text-align:right">Same direction</th><th style="text-align:right">Correlation</th></tr></thead><tbody></tbody></table></div>
   </div>
 </section>
@@ -503,16 +503,18 @@ function benchmarks(){
   const prev={}; sp.forEach(s=>{ const p=prev[s.speaker]; s._chg = p==null?null:s.text-p; prev[s.speaker]=s.text; });
   const rows=[
     ["Headlines (how the press framed it)", s=>s.news, 1],
-    ["Market reaction, hour around the speech", s=>s.market, 1],
+    ["Market score (hour around the speech where available, otherwise the day)", s=>s.market, 1],
+    ["2-year yield, hour after release (from July 2024)", s=>h1Move(s,"y2"), 1],
     ["2-year yield, change on the day", s=>dayMove("y2",ts(s.date)), 1],
     ["Dollar index, change on the day", s=>dayMove("dxy",ts(s.date)), 1],
     ["S&P 500, change on the day (falling = hawkish)", s=>dayMove("spx",ts(s.date)), -1],
-    ["Change vs speaker’s previous speech → market reaction (hour)", s=>s.market, 1, true],
+    ["FOMC press conferences only: 2-year yield, change on the day", s=>(s.act!=null?s.act:null), 1],
+    ["Change vs speaker’s previous speech → market score", s=>s.market, 1, true],
     ["Change vs speaker’s previous speech → 2-year yield on the day", s=>dayMove("y2",ts(s.date)), 1, true]];
   document.querySelector("#bench tbody").innerHTML = rows.map(([name,f,sign,useChg])=>{
     const pr=sp.map(s=>[useChg?s._chg:s.text, f(s)]).filter(([x,y])=>x!=null&&y!=null&&!isNaN(y));
     const nz=pr.filter(([x,y])=>x!==0&&y!==0), same=nz.length?nz.filter(([x,y])=>Math.sign(x)===Math.sign(sign*y)).length/nz.length:NaN;
-    const c=corr(pr);
+    const c=corr(pr)*sign;
     return `<tr><td>${name}</td><td class="num">${pr.length}</td><td class="num">${isNaN(same)?"–":Math.round(same*100)+"%"}</td><td class="num">${isNaN(c)?"–":c.toFixed(2)}</td></tr>`;
   }).join("");
 }
