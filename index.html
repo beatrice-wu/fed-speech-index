@@ -104,7 +104,30 @@ a{color:var(--accent)}
 
 <section class="view" id="v-index">
   <div class="panel">
-    <h2>Hawkishness from the speech text alone, against headlines and markets</h2>
+    <h2>Hawkishness relative to market expectations, against headlines and markets</h2>
+    <p class="sub"><b>Index</b>: each speech’s hawkishness <b>relative to what markets had priced</b> the day before, averaged over all Fed speeches in the chosen window. <b>Headlines</b>: how the press framed the same speeches. Both use the −10 to +10 scale on the left; pick a market tab to add the 2-year yield, the dollar index or the S&amp;P 500 on the right. Expectations come from the policy rate, T-bills and the 2-year Treasury (see Method). A hawkish speech that only confirms the hikes already priced scores near zero; a speech that signals more (or less) than priced scores away from zero.</p>
+    <div class="controls">
+      <label>Market<span class="seg" id="asset-r"><button type="button" data-k="y2" aria-pressed="true">US 2-year yield</button><button type="button" data-k="dxy" aria-pressed="false">Dollar index</button><button type="button" data-k="spx" aria-pressed="false">S&amp;P 500</button></span></label>
+      <label>Market line<span class="seg" id="mline-r"><button type="button" data-k="raw" aria-pressed="true">Daily close</button><button type="button" data-k="chg" aria-pressed="false">Avg daily change</button><button type="button" data-k="h1" aria-pressed="false">Avg hourly change</button></span></label>
+      
+      <label for="win-r">Hawkishness window<select id="win-r"><option value="14">14 days</option><option value="30" selected>30 days</option><option value="60">60 days</option><option value="90">90 days</option><option value="180">180 days</option></select></label>
+      <label for="rng-r">Period<select id="rng-r"><option value="all" selected>All</option><option value="1825">Last 5 years</option><option value="365">Last 12 months</option><option value="180">Last 6 months</option><option value="90">Last 3 months</option></select></label>
+      <label>View<span class="seg" id="cview-r"><button type="button" data-k="avg" aria-pressed="true">Moving average</button><button type="button" data-k="each" aria-pressed="false">Each speech</button></span></label>
+    </div>
+    <div class="chartscroll"><div class="chartbox" id="c4box"><canvas id="c4" aria-label="Relative hawkishness and headlines against the chosen market"></canvas></div></div>
+    <div class="stats" id="stats4"></div>
+    <div class="tablewrap"><table id="agree4"><thead><tr><th>Pair</th><th style="text-align:right">Speeches</th><th style="text-align:right">Same direction</th><th style="text-align:right">Correlation</th><th style="text-align:right">Average gap</th></tr></thead><tbody></tbody></table></div>
+  </div>
+  <div class="panel">
+    <h2>Each speech relative to market expectations, and the market move that day</h2>
+    <p class="sub">No smoothing. Dots: each speech’s score relative to what markets had priced. Bars: the market chosen in the chart above, its change from the previous close to the close on the day of the speech (basis points for the yield, % for the others).</p>
+    <div class="controls"><label for="rng2-r">Period<select id="rng2-r"><option value="all" selected>All</option><option value="1825">Last 5 years</option><option value="365">Last 12 months</option><option value="180">Last 6 months</option><option value="90">Last 3 months</option></select></label></div>
+    <div class="chartbox sm"><canvas id="c5" aria-label="Relative speech scores and same-day market moves"></canvas></div>
+  </div>
+  <details id="abs-details" class="note" style="margin:6px 0 18px"><summary style="font-size:1.05rem;cursor:pointer"><b>Text-only score against headlines and markets</b></summary>
+  <p class="sub" style="margin:8px 0 12px">The same charts using how hawkish each speech reads from its text alone, without reference to what markets expected. It tracks markets less well than the relative score above (see Method), so it is shown here for comparison.</p>
+  <div class="panel">
+    <h2>Text-only score against headlines and markets</h2>
     <p class="sub"><b>Index</b>: how hawkish each speech reads from its text alone, without reference to what markets expected, averaged over all Fed speeches in the chosen window. <b>Headlines</b>: how the press framed the same speeches, averaged the same way. Both use the −10 to +10 scale on the left. Pick a market tab to add the 2-year yield, the dollar index or the S&amp;P 500 on the right axis. “Avg daily change” plots the market’s average daily change over the same window as the index; “Avg hourly change” plots the average move in the hour after each speech’s release (from July 2024, when free hourly prices start). “Each speech” shows the unsmoothed scores with the market’s change on the day of each speech (previous close to close), or in the hour after release when “Avg hourly change” is selected; the table below also compares the move in the hour around each speech.</p>
     <div class="controls">
       <label>Market<span class="seg" id="asset"><button type="button" data-k="y2" aria-pressed="true">US 2-year yield</button><button type="button" data-k="dxy" aria-pressed="false">Dollar index</button><button type="button" data-k="spx" aria-pressed="false">S&amp;P 500</button></span></label>
@@ -119,32 +142,12 @@ a{color:var(--accent)}
     <div class="tablewrap"><table id="agree"><thead><tr><th>Pair</th><th style="text-align:right">Speeches</th><th style="text-align:right">Same direction</th><th style="text-align:right">Correlation</th><th style="text-align:right">Average gap</th></tr></thead><tbody></tbody></table></div>
   </div>
   <div class="panel">
-    <h2>Hawkishness relative to market expectations, against headlines and markets</h2>
-    <p class="sub">Same chart, but the index is each speech’s hawkishness <b>relative to what markets had priced</b> the day before (from the policy rate, T-bills and the 2-year Treasury; see Method). A hawkish speech that only confirms the hikes already priced scores near zero; a speech that signals more (or less) than priced scores away from zero.</p>
-    <div class="controls">
-      <label>Market<span class="seg" id="asset-r"><button type="button" data-k="y2" aria-pressed="true">US 2-year yield</button><button type="button" data-k="dxy" aria-pressed="false">Dollar index</button><button type="button" data-k="spx" aria-pressed="false">S&amp;P 500</button></span></label>
-      <label>Market line<span class="seg" id="mline-r"><button type="button" data-k="raw" aria-pressed="true">Daily close</button><button type="button" data-k="chg" aria-pressed="false">Avg daily change</button><button type="button" data-k="h1" aria-pressed="false">Avg hourly change</button></span></label>
-      
-      <label for="win-r">Hawkishness window<select id="win-r"><option value="14">14 days</option><option value="30" selected>30 days</option><option value="60">60 days</option><option value="90">90 days</option><option value="180">180 days</option></select></label>
-      <label for="rng-r">Period<select id="rng-r"><option value="all" selected>All</option><option value="1825">Last 5 years</option><option value="365">Last 12 months</option><option value="180">Last 6 months</option><option value="90">Last 3 months</option></select></label>
-      <label>View<span class="seg" id="cview-r"><button type="button" data-k="avg" aria-pressed="true">Moving average</button><button type="button" data-k="each" aria-pressed="false">Each speech</button></span></label>
-    </div>
-    <div class="chartscroll"><div class="chartbox" id="c4box"><canvas id="c4" aria-label="Relative hawkishness and headlines against the chosen market"></canvas></div></div>
-    <div class="stats" id="stats4"></div>
-    <div class="tablewrap"><table id="agree4"><thead><tr><th>Pair</th><th style="text-align:right">Speeches</th><th style="text-align:right">Same direction</th><th style="text-align:right">Correlation</th><th style="text-align:right">Average gap</th></tr></thead><tbody></tbody></table></div>
-  </div>
-  <div class="panel">
-    <h2>Each speech and the market move that day</h2>
-    <p class="sub">No smoothing. Dots: each speech’s score from its text alone. Bars: the market chosen in the chart above, its change from the previous close to the close on the day of the speech (basis points for the yield, % for the others).</p>
+    <h2>Each speech (text only) and the market move that day</h2>
+    <p class="sub">No smoothing. Dots: each speech’s score from its text alone. Bars: the market chosen in the text-only chart above, its change from the previous close to the close on the day of the speech (basis points for the yield, % for the others).</p>
     <div class="controls"><label for="rng2">Period<select id="rng2"><option value="all" selected>All</option><option value="1825">Last 5 years</option><option value="365">Last 12 months</option><option value="180">Last 6 months</option><option value="90">Last 3 months</option></select></label></div>
     <div class="chartbox sm"><canvas id="c2" aria-label="Speech scores and same-day market moves"></canvas></div>
   </div>
-  <div class="panel">
-    <h2>Each speech relative to market expectations, and the market move that day</h2>
-    <p class="sub">No smoothing. Dots: each speech’s score relative to what markets had priced. Bars: the market chosen in the relative chart above, its change from the previous close to the close on the day of the speech (basis points for the yield, % for the others).</p>
-    <div class="controls"><label for="rng2-r">Period<select id="rng2-r"><option value="all" selected>All</option><option value="1825">Last 5 years</option><option value="365">Last 12 months</option><option value="180">Last 6 months</option><option value="90">Last 3 months</option></select></label></div>
-    <div class="chartbox sm"><canvas id="c5" aria-label="Relative speech scores and same-day market moves"></canvas></div>
-  </div>
+  </details>
   <div class="panel" id="bench-panel">
     <h2>Benchmarks: does the text score agree with headlines and markets?</h2>
     <p class="sub">Each row compares the speech-text score with an independent check. “Same direction” counts speeches where both are non-zero and point the same way (for stocks, falling counts as hawkish). With fewer than about 100 speeches, correlations below about 0.2 are within noise.</p>
@@ -526,7 +529,7 @@ function table(){
   tb.innerHTML = rows.map((s,i)=>{
     const key=s.date+"|"+s.title; const open = openRow===key;
     const title = s.url?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`:esc(s.title);
-    return `<tr class="row" data-key="${esc(key)}"><td style="white-space:nowrap">${fdate(s.date)}</td><td>${esc(s.speaker)}<div class="note">${esc(s.inst||"")}</div></td><td>${title}${s.src==="added"?'<span class="tag">Added here</span>':""}${s.final==null?'<span class="tag">Not about monetary policy</span>':""}</td>${cell(s.absolute)}<td class="num" style="color:var(--muted);white-space:nowrap">${s.e3==null?"–":(s.e3>0?"+":"")+Math.round(s.e3)} / ${s.e24==null?"–":(s.e24>0?"+":"")+Math.round(s.e24)}</td>${cell(s.text)}${cell(s.news)}${cell(s.market)}<td class="num" style="white-space:nowrap">${s.act==null&&s.pred==null?"":`${s.pred==null?"–":fmt(s.pred)} / <span style="color:${s.act>0?"var(--hawk)":s.act<0?"var(--dove)":"var(--ink)"}">${s.act==null?"–":fmt(s.act)}</span>${s.pred!=null&&s.act!=null&&s.pred!==0&&s.act!==0?(Math.sign(s.pred)===Math.sign(s.act)?" <span title=\"direction right\">&#10003;</span>":" <span title=\"direction wrong\">&#10007;</span>"):""}`}</td></tr>`+
+    return `<tr class="row" data-key="${esc(key)}"><td style="white-space:nowrap">${fdate(s.date)}</td><td>${esc(s.speaker)}<div class="note">${esc(s.inst||"")}</div></td><td>${title}${s.src==="added"?'<span class="tag">Added here</span>':""}${s.final==null?'<span class="tag">Not about monetary policy</span>':""}</td>${cell(s.absolute)}<td class="num" style="color:var(--muted);white-space:nowrap">${s.e3==null?"–":(s.e3>0?"+":"")+Math.round(s.e3)} / ${s.e24==null?"–":(s.e24>0?"+":"")+Math.round(s.e24)}</td>${cell(s.text)}${cell(s.news)}${cell(s.market)}<td class="num" style="white-space:nowrap">${s.act==null&&s.pred==null?"":`${s.pred==null?"–":fmt(s.pred)} / ${s.act==null?"–":fmt(s.act)}${s.pred!=null&&s.act!=null&&s.pred!==0&&s.act!==0?(Math.sign(s.pred)===Math.sign(s.act)?" <span title=\"direction right\" style=\"color:#1a8f3c;font-weight:700\">&#10003;</span>":" <span title=\"direction wrong\" style=\"color:#c62828;font-weight:700\">&#10007;</span>"):""}`}</td></tr>`+
       (open?`<tr class="det"><td colspan="9">${s.path?`<div><b>Expected path:</b> ${esc(s.path)}</div>`:""}${s.reason?`<div><b>Why:</b> ${esc(s.reason)}</div>`:""}${s.quote?`<blockquote>${esc(s.quote)}</blockquote>`:""}${s.moves?`<div class="note">Market window: ${esc(s.moves)}</div>`:""}${s.absolute!=null?`<div class="note">Absolute stance (ignoring expectations): ${fmt(s.absolute,0)}</div>`:""}${s.src==="added"&&db?`<button class="ghost" data-del="${esc(s.id)}" type="button">Remove from index</button>`:""}</td></tr>`:"");
   }).join("");
   document.getElementById("tblnote").textContent = `${rows.length} shown.`;
@@ -687,6 +690,7 @@ function route(){ const v=VIEWS.includes(location.hash.slice(1))?location.hash.s
   if(v==="index"){ drawIndex(); benchmarks(); }
   if(v==="use") drawUse(); }
 addEventListener("hashchange",route);
+document.getElementById("abs-details").addEventListener("toggle",e=>{ if(e.target.open) drawIndex(); });
 for(const S of SETS){ const x=S.sfx;
   const seg=(id,fn)=>document.querySelectorAll(`#${id}${x} button`).forEach(b=>b.addEventListener("click",()=>{fn(b.dataset.k);document.querySelectorAll(`#${id}${x} button`).forEach(y=>y.setAttribute("aria-pressed",y===b));drawIndex();}));
   seg("asset",k=>S.st.asset=k); seg("mline",k=>S.st.mline=k); seg("cview",k=>S.cmp.view=k);
