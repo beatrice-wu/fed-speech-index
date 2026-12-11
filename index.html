@@ -119,20 +119,29 @@ a{color:var(--accent)}
   </div>
   <div class="panel">
     <h2>Hawkishness relative to market expectations, against headlines and markets</h2>
-    <p class="sub">Same chart, but the index is each speech’s hawkishness <b>relative to what markets had priced</b> the day before (from the policy rate, T-bills and the 2-year Treasury; see Method). A hawkish speech that only confirms the hikes already priced scores near zero; a speech that signals more (or less) than priced scores away from zero. The controls above apply to this chart too.</p>
+    <p class="sub">Same chart, but the index is each speech’s hawkishness <b>relative to what markets had priced</b> the day before (from the policy rate, T-bills and the 2-year Treasury; see Method). A hawkish speech that only confirms the hikes already priced scores near zero; a speech that signals more (or less) than priced scores away from zero.</p>
+    <div class="controls">
+      <label>Market<span class="seg" id="asset-r"><button type="button" data-k="y2" aria-pressed="true">US 2-year yield</button><button type="button" data-k="dxy" aria-pressed="false">Dollar index</button><button type="button" data-k="spx" aria-pressed="false">S&amp;P 500</button></span></label>
+      <label>Market line<span class="seg" id="mline-r"><button type="button" data-k="raw" aria-pressed="true">Daily close</button><button type="button" data-k="chg" aria-pressed="false">Avg daily change</button><button type="button" data-k="h1" aria-pressed="false">Avg hourly change</button></span></label>
+      
+      <label for="win-r">Hawkishness window<select id="win-r"><option value="14">14 days</option><option value="30" selected>30 days</option><option value="60">60 days</option><option value="90">90 days</option><option value="180">180 days</option></select></label>
+      <label for="rng-r">Period<select id="rng-r"><option value="all" selected>All</option><option value="1825">Last 5 years</option><option value="365">Last 12 months</option><option value="180">Last 6 months</option><option value="90">Last 3 months</option></select></label>
+      <label>View<span class="seg" id="cview-r"><button type="button" data-k="avg" aria-pressed="true">Moving average</button><button type="button" data-k="each" aria-pressed="false">Each speech</button></span></label>
+    </div>
     <div class="chartscroll"><div class="chartbox" id="c4box"><canvas id="c4" aria-label="Relative hawkishness and headlines against the chosen market"></canvas></div></div>
     <div class="stats" id="stats4"></div>
     <div class="tablewrap"><table id="agree4"><thead><tr><th>Pair</th><th style="text-align:right">Speeches</th><th style="text-align:right">Same direction</th><th style="text-align:right">Correlation</th><th style="text-align:right">Average gap</th></tr></thead><tbody></tbody></table></div>
   </div>
   <div class="panel">
     <h2>Each speech and the market move that day</h2>
-    <p class="sub">No smoothing. Dots: each speech’s score from its text alone. Bars: the market chosen above, its change from the previous close to the close on the day of the speech (basis points for the yield, % for the others).</p>
+    <p class="sub">No smoothing. Dots: each speech’s score from its text alone. Bars: the market chosen in the chart above, its change from the previous close to the close on the day of the speech (basis points for the yield, % for the others).</p>
     <div class="controls"><label for="rng2">Period<select id="rng2"><option value="all" selected>All</option><option value="1825">Last 5 years</option><option value="365">Last 12 months</option><option value="180">Last 6 months</option><option value="90">Last 3 months</option></select></label></div>
     <div class="chartbox sm"><canvas id="c2" aria-label="Speech scores and same-day market moves"></canvas></div>
   </div>
   <div class="panel">
     <h2>Each speech relative to market expectations, and the market move that day</h2>
-    <p class="sub">No smoothing. Dots: each speech’s score relative to what markets had priced. Bars: the same market moves as the chart above. The Period above applies here too.</p>
+    <p class="sub">No smoothing. Dots: each speech’s score relative to what markets had priced. Bars: the market chosen in the relative chart above, its change from the previous close to the close on the day of the speech (basis points for the yield, % for the others).</p>
+    <div class="controls"><label for="rng2-r">Period<select id="rng2-r"><option value="all" selected>All</option><option value="1825">Last 5 years</option><option value="365">Last 12 months</option><option value="180">Last 6 months</option><option value="90">Last 3 months</option></select></label></div>
     <div class="chartbox sm"><canvas id="c5" aria-label="Relative speech scores and same-day market moves"></canvas></div>
   </div>
   <div class="panel" id="bench-panel">
@@ -339,7 +348,7 @@ function tiles(){
 }
 
 /* ---------- charts ---------- */
-let c2=null; const state={rng2:"all",asset:"y2",mline:"raw",win:30,rng:"all"};
+let c2=null; let state={rng2:"all",asset:"y2",mline:"raw",win:30,rng:"all"};
 function axisDate(min,max){ const short=(max-min)<400*DAY; return {type:"linear",min,max,ticks:{color:css("--muted"),maxRotation:0,callback:v=>new Date(v).toLocaleDateString("en-GB",short?{day:"numeric",month:"short",timeZone:"UTC"}:{month:"short",year:"2-digit",timeZone:"UTC"})},grid:{color:css("--line")}}; }
 const CH={};
 function drawDay(canvasId,label){
@@ -368,13 +377,14 @@ function drawStats(statsId){
   const wk = []; for(let i=7;i<hs.length;i+=7){ const a=hs[i],b=hs[i-7]; const ma=closeOn(state.asset,a.t), mb=closeOn(state.asset,b.t); if(ma!=null&&mb!=null) wk.push([a.v-b.v, ma-mb]); }
   document.getElementById(statsId).innerHTML = `<span>Co-movement of the index and market lines: <b>${corr(pairs).toFixed(2)}</b></span><span>of weekly changes: <b>${corr(wk).toFixed(2)}</b></span><span>${A.name} ${fdate(iso(hs[0].t))}: <b>${(closeOn(state.asset,hs[0].t)||0).toFixed(2)}</b> → ${fdate(iso(lastMk))}: <b>${(closeOn(state.asset,lastMk)||0).toFixed(2)}</b></span>`;
 }
-const SETS=[{key:"absolute",name:"Text-only stance",ids:{box:"c3box",canvas:"c3",agree:"agree",stats:"stats1",day:"c2"}},
-            {key:"text",name:"Relative to expectations",ids:{box:"c4box",canvas:"c4",agree:"agree4",stats:"stats4",day:"c5"}}];
+const SETS=[{key:"absolute",name:"Text-only stance",sfx:"",ids:{box:"c3box",canvas:"c3",agree:"agree",stats:"stats1",day:"c2"},st:{rng2:"all",asset:"y2",mline:"raw",win:30,rng:"all"},cmp:{view:"avg"}},
+            {key:"text",name:"Relative to expectations",sfx:"-r",ids:{box:"c4box",canvas:"c4",agree:"agree4",stats:"stats4",day:"c5"},st:{rng2:"all",asset:"y2",mline:"raw",win:30,rng:"all"},cmp:{view:"avg"}}];
+function inSet(S,fn){ const os=state, oc=CMP; state=S.st; CMP=S.cmp; try{ return withScore(S.key,fn); } finally { state=os; CMP=oc; } }
 function drawIndex(){
   if(!window.Chart) return;
-  for(const S of SETS) withScore(S.key,()=>{ drawStats(S.ids.stats); drawDay(S.ids.day, S.name==="Text-only stance"?"Speech score, text only":"Speech score, relative to expectations"); drawCompare(S); });
+  for(const S of SETS) inSet(S,()=>{ drawStats(S.ids.stats); drawDay(S.ids.day, S.name==="Text-only stance"?"Speech score, text only":"Speech score, relative to expectations"); drawCompare(S); });
 }
-const CMP={view:"avg"};
+let CMP={view:"avg"};
 const MV_RE={y2:/2y yield ([+-]?[\d.]+)bp/,dxy:/dollar index ([+-]?[\d.]+)%/,spx:/S&P 500[^;]*?([+-]?[\d.]+)%/};
 const ASIGN={y2:1,dxy:1,spx:-1}; // stocks falling = hawkish
 function hourMove(s,k){ const m=s.moves&&s.moves.match(MV_RE[k]); return m?+m[1]:null; }
@@ -599,12 +609,14 @@ function route(){ const v=VIEWS.includes(location.hash.slice(1))?location.hash.s
   document.querySelectorAll("nav a").forEach(a=>{ if(a.dataset.v===v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   if(v==="index"){ drawIndex(); benchmarks(); } }
 addEventListener("hashchange",route);
-document.querySelectorAll("#asset button").forEach(b=>b.addEventListener("click",()=>{state.asset=b.dataset.k;document.querySelectorAll("#asset button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawIndex();}));
-document.getElementById("win").addEventListener("change",e=>{state.win=+e.target.value;drawIndex();});
-document.getElementById("rng").addEventListener("change",e=>{state.rng=e.target.value;drawIndex();});
-document.getElementById("rng2").addEventListener("change",e=>{state.rng2=e.target.value;drawIndex();});
+for(const S of SETS){ const x=S.sfx;
+  const seg=(id,fn)=>document.querySelectorAll(`#${id}${x} button`).forEach(b=>b.addEventListener("click",()=>{fn(b.dataset.k);document.querySelectorAll(`#${id}${x} button`).forEach(y=>y.setAttribute("aria-pressed",y===b));drawIndex();}));
+  seg("asset",k=>S.st.asset=k); seg("mline",k=>S.st.mline=k); seg("cview",k=>S.cmp.view=k);
+  document.getElementById("win"+x).addEventListener("change",e=>{S.st.win=+e.target.value;drawIndex();});
+  document.getElementById("rng"+x).addEventListener("change",e=>{S.st.rng=e.target.value;drawIndex();});
+  document.getElementById("rng2"+x).addEventListener("change",e=>{S.st.rng2=e.target.value;drawIndex();});
+}
 document.querySelectorAll("#basis button").forEach(b=>b.addEventListener("click",()=>{BASIS.basis=b.dataset.k;document.querySelectorAll("#basis button").forEach(x=>x.setAttribute("aria-pressed",x===b));tiles();drawIndex();}));
-document.querySelectorAll("#mline button").forEach(b=>b.addEventListener("click",()=>{state.mline=b.dataset.k;document.querySelectorAll("#mline button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawIndex();}));
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>route());
 new MutationObserver(()=>route()).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 
