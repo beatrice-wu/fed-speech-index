@@ -1634,7 +1634,7 @@ date,speaker,institution,title,text_only_score,priced_3m_bp,priced_2y_bp,relativ
 2016-12-05,William C Dudley,New York Fed,The US economic outlook and the implications for monetary policy,3.0,10,74,1.0,,3.2,https://www.bis.org/review/r161215f.htm
 2016-12-14,FOMC Chair (press conference Q&A),Federal Reserve Board,FOMC press conference: questions and answers,2.0,17,80,0.0,,9.4,https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20161214.pdf
 2016-12-19,Janet L Yellen,Federal Reserve Board,Commencement remarks,,-12,66,,0.0,-5.5,https://www.bis.org/review/r161220g.htm
-2017-01-06,Jeffrey M. Lacker,Richmond Fed,"Economic Outlook, January 2017",6.0,-12,54,7.0,,5.8,https://www.richmondfed.org/press_room/speeches/jeffrey_m_lacker/2017/lacker_speech_20170106
+2017-01-06,Jeffrey M. Lacker,Richmond Fed,"Economic Outlook, January 2017",6.0,-12,54,7.0,5.0,5.8,https://www.richmondfed.org/press_room/speeches/jeffrey_m_lacker/2017/lacker_speech_20170106
 2017-01-07,Jerome H Powell,Federal Reserve Board,Low interest rates and the financial system,-2.0,-10,60,-2.0,-1.0,-1.3,https://www.bis.org/review/r170109b.htm
 2017-01-09,Eric S. Rosengren,Boston Fed,Current Economic Conditions and the Implications for Monetary Policy,5.0,-10,60,4.0,6.0,-1.3,https://www.bostonfed.org/news-and-events/speeches/2017/current-economic-conditions-and-the-implications-for-monetary-policy.aspx
 2017-01-11,William C Dudley,New York Fed,Improving the culture of financial service,,-12,56,,,1.3,https://www.bis.org/review/r170112a.htm
@@ -2754,3 +2754,4 @@ date,speaker,institution,title,text_only_score,priced_3m_bp,priced_2y_bp,relativ
 2026-12-04,John Williams,New York Fed,Ethical Artificial Intelligence: A Macroeconomic Perspective,,34,99,,,,https://www.newyorkfed.org/newsevents/speeches/2026/ath261204
 2026-12-07,Kevin Warsh,Federal Reserve Board,Remarks reported in the news: Kevin Warsh Keeps Fed Watchers Guessing as His Colleagues Fill Void,,36,92,,4.0,,https://news.google.com/rss/articles/CBMisgFBVV95cUxQdzhkeGEyZEpzVlZ2SFlXOFZ2US1Ha2hpR040S29LQWJoV2luTldZaXJ0LU5LSlhSQVRfSGlkckM0dXlyMXpHTzJ3UHU3ZU5QYWlwdElVWk04ejJoaXdyeU1kaVg3RnBiSC0wR0d6VDdMSl9UVU4zZXNyam9yaTJTM2NxbDlXNld3TEN5QUVNVGZCbTFnUUFjdUlZS2JPRnJwdDhwaGRDZHMwSVFKOXQ4RGZB?oc=5
 2026-12-09,Kevin Warsh,Federal Reserve Board,"FOMC press conference, 09 December 2026",6.0,38,96,2.0,3.0,-8.1,https://www.federalreserve.gov/monetarypolicy/fomcpresconf20261209.htm
+2026-12-11,Lisa D. Cook,Federal Reserve Board,Continuous Improvement in Financial Stability Analysis,,12,66,,,,https://www.federalreserve.gov/newsevents/speech/cook20261211a.htm
